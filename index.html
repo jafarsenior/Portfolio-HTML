@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Developer Portfolio</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="nav-container">
+          <div class="logo">Ja'far Portfolio</div>
+
+          <ul class="nav-links">
+            <li><a href="#home">Bosh sahifa</a></li>
+            <li><a href="#about">Men haqimda</a></li>
+            <li><a href="#skills">Ko'nikmalar</a></li>
+            <li><a href="#projects">Loyihalar</a></li>
+            <li><a href="#contact">Aloqa</a></li>
+          </ul>
+
+          <div class="nav-controls">
+            <div class="theme-toggle-wrapper">
+              <span class="theme-label">Light</span>
+              <div class="theme-toggle" id="themeToggle"></div>
+              <span class="theme-label">Dark</span>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Ja'far Frontend Developer</h1>
+          <p class="hero-subtitle">Zamonaviy veb-saytlar yaratuvchisi</p>
+          <p class="hero-description">
+            Men React.js zamonaviy frontend texnologiyalar yordamida
+            foydalanuvchilar uchun ajoyib tajriba yarataman
+          </p>
+          <a href="#about" class="cta-button">Men bilan tanishing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Men haqimda</h2>
+        <div class="about-content">
+          <div class="about-text animate-on-scroll">
+            <p>
+              Salom! Men Ja'far Jabborov Frontend Developer sifatida 1+ yil tajribaga egaman.
+              Zamonaviy JavaScript kutubxonalari va frameworklar bilan ishlashni
+              yaxshi bilaman.
+            </p>
+            <p>
+              Mening maqsadim - har bir loyiha uchun eng yaxshi foydalanuvchi
+              foydalanishi mumkun bo'lgan talablarni yaratish va zamonaviy dizayn prinsiplarini qo'llash.
+            </p>
+            <p>
+              Responsiv dizayn, animatsiyalar va performance optimizatsiya -
+              mening asosiy yo'nalishlarim.
+            </p>
+          </div>
+          <div class="about-image animate-on-scroll">
+            <div class="about-card">
+              <h3>Professional Ma'lumotlar</h3>
+              <div style="margin-top: 1rem; text-align: left">
+                <p></p>
+                <p><strong>Loyihalar:</strong> 5+ muvaffaqiyatli</p>
+                <p><strong>Mijozlar:</strong> 5+ xursand</p>
+                <p><strong>Texnologiyalar:</strong> 10+ zamonaviy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Skillar</h2>
+        <div class="skills-grid">
+          
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon"><img width="150" src="./images/icons/html.webp" alt=""></div>
+            <h3 class="skill-title">HTML 5</h3>
+            <p class="skill-level">Expert daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 80px;"><img width="85" src="./images/icons/css.png" alt=""><img width="85" src="./images/icons/sass.webp" alt=""></div>
+            <h3 class="skill-title">CSS/SCSS</h3>
+            <p class="skill-level">Expert daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon"><img width="150" src="./images/icons/responsiv.webp" alt=""></div>
+            <h3 class="skill-title">Responsive Design</h3>
+            <p class="skill-level">Expert daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 60px;"><img width="85" src="./images/icons/tailwind.jpeg" alt=""><img width="85" src="./images/icons/bootstrap.png" alt=""></div>
+            <h3 class="skill-title">Tailwind CSS/Bootstrap</h3>
+            <p class="skill-level">Expert daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 80px;"><img width="85" src="./images/icons/javascript.png" alt=""><img width="85" src="./images/icons/typescript.webp" alt=""></div>
+            <h3 class="skill-title">JavaScript ES6+ / TypeScript</h3>
+            <p class="skill-level">Ilg'or daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 40px;"><img width="150" src="./images/icons/tools.webp" alt=""></div>
+            <h3 class="skill-title">Build Tools</h3>
+            <p class="skill-level">Webpack, Vite</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 40px;"><img width="150" src="./images/icons/reactjs.png" alt=""></div>
+            <h3 class="skill-title">React.js</h3>
+            <p class="skill-level">Expert daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 40px;"><img width="150" src="./images/icons/redux.png" alt=""></div>
+            <h3 class="skill-title">Redux / Redux Tool-kit</h3>
+            <p class="skill-level">Ilg'or daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon" style="margin-bottom: 50px;"><img width="200" src="./images/icons/zustand.png" alt=""></div>
+            <h3 class="skill-title">Zustand</h3>
+            <p class="skill-level">Pro daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon"><img width="190" src="./images/icons/material_ui.svg" alt=""></div>
+            <h3 class="skill-title">Material UI</h3>
+            <p class="skill-level">Pro daraja</p>
+          </div>
+          <div class="skill-card animate-on-scroll">
+            <div class="skill-icon"><img width="150" src="./images/icons/ant-design.svg" alt=""></div>
+            <h3 class="skill-title">Ant Design</h3>
+            <p class="skill-level">Pro daraja</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Loyihalar</h2>
+        <div class="projects-grid">
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/app-1.jpg" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Talim Platform</h3>
+              <p class="project-description">
+                Zamonaviy onlayn talim platformasi React va Node.js yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Redux</span>
+                <span class="tech-tag">Tailwind</span>
+              </div>
+              <div class="project-links">
+                <a href="https://online-platforma.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/norn.webp" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">NORNLIGHT Platform</h3>
+              <p class="project-description">
+               Zamonaviy onlayn chiroqlar do'koni platformasi React va Node.js yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Redux tool-kit</span>
+                <span class="tech-tag">SCSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://norn-light0605.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/AliExpress.webp" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">AliExpress</h3>
+              <p class="project-description">
+                Zamonaviy onlayn talim platformasi React yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Domyjson</span>
+                <span class="tech-tag">SCSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://ali-expres.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/sanoat.webp" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Sanoat Portal</h3>
+              <p class="project-description">
+                Zamonaviy onlayn sanoat platformasi React va Node.js yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Redux</span>
+                <span class="tech-tag">Tailwind</span>
+                <span class="tech-tag">Node.js</span>
+              </div>
+              <div class="project-links">
+                <a href="https://sanoat-project.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/app-2.jpg" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Iphone</h3>
+              <p class="project-description">
+                Zamonaviy onlayn telefon platformasi React yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Redux</span>
+                <span class="tech-tag">CSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://iphone-sigma.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/mebel.webp" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Mebel</h3>
+              <p class="project-description">
+                Zamonaviy onlayn mebel platformasi React yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Redux</span>
+                <span class="tech-tag">SCSS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://mebel-ashen.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/online-platforma" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/todo.webp" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">TO-DO-LIST</h3>
+              <p class="project-description">
+                Zamonaviy onlayn platforma React yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Redux</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+              <div class="project-links">
+                <a href="https://react-toolkit-theta.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="#" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="./images/images/books-1.jpg" alt="">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Library</h3>
+              <p class="project-description">
+                Zamonaviy onlayn Library platforma HTML yordamida
+                yaratilgan
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://library-lime-tau.vercel.app/" class="project-link">Ko'rish →</a>
+                <a href="https://github.com/jafarsenior/Library" class="project-link">GitHub →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-content">
+          <h2 class="section-title animate-on-scroll">Aloqa</h2>
+          <p class="animate-on-scroll">
+            Loyiha ustida hamkorlik qilishga tayyormisiz? Menga xabar yozing va
+            birgalikda ajoyib narsa yaratamiz!
+          </p>
+
+          <form class="contact-form animate-on-scroll">
+            <div class="form-group">
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Ismingiz"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                class="form-input"
+                placeholder="Email manzilingiz"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Mavzu"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                class="form-textarea"
+                placeholder="Xabar matni..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="submit-button">Xabar yuborish</button>
+          </form>
+
+          <div class="social-links animate-on-scroll">
+            <a href="jabborovjafar306@gmail.com" class="social-link"><img width="40" src="./images/icons/messaage.png" alt=""></a>
+            <a href="+998977796177" class="social-link"><img width="40" src="./images/icons/mobile-call.png" alt=""></a>
+            <a href="#" class="social-link"><img width="40" src="./images/icons/work.png" alt=""></a>
+            <a href="https://@jafar_seniornumber0605" class="social-link"><img width="40" src="./images/icons/telegram.png" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2025 Frontend Developer Portfolio. Barcha huquqlar
+          himoyalangan.
+        </p>
+      </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
