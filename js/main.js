@@ -548,3 +548,41 @@ document.addEventListener("contextmenu", (e) => {
 });
 
 console.log("🎨 Dark mode va yangi animatsiyalar muvaffaqiyatli qo'shildi!");
+
+
+
+
+
+
+
+function handleFabClick() {
+    // resume.pdf ni ochish
+    window.open("../images/JafarJabborovResume.pdf", "_blank"); 
+    // "_blank" => yangi oynada ochadi
+}
+
+// FAB elementini topamiz va event qo‘shamiz
+const fab = document.querySelector('.fab');
+fab.addEventListener('click', function(e) {
+    handleFabClick();
+
+    // Click animatsiyasi
+    this.style.transform = 'scale(0.9)';
+    setTimeout(() => {
+        this.style.transform = '';
+    }, 150);
+});
+
+// Scroll holati (agar kerak bo‘lsa qoldirishingiz mumkin)
+let lastScrollTop = 0;
+window.addEventListener('scroll', function() {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const fab = document.querySelector('.fab');
+    
+    if (scrollTop > lastScrollTop) {
+        fab.style.transform = 'translateY(0) scale(1)';
+    } else {
+        fab.style.transform = 'translateY(0) scale(1)';
+    }
+    lastScrollTop = scrollTop;
+});
