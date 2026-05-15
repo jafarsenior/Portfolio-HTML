@@ -1,3 +1,93 @@
+const escapeHtml = (value) =>
+  String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+const portfolioData = window.PortfolioStore ? window.PortfolioStore.get() : null;
+
+const renderPortfolioContent = () => {
+  if (!portfolioData) return;
+
+  const aboutText = document.querySelector(".about-text");
+  if (aboutText) {
+    aboutText.innerHTML = portfolioData.about.paragraphs
+      .filter(Boolean)
+      .map((text) => `<p>${escapeHtml(text)}</p>`)
+      .join("");
+  }
+
+  const statsList = document.querySelector(".stats-list");
+  if (statsList) {
+    statsList.innerHTML = portfolioData.about.stats
+      .map(
+        (stat) =>
+          `<p data-counter="${escapeHtml(stat.key)}" data-label="${escapeHtml(stat.label)}" data-target="${Number(stat.value) || 0}" data-suffix="${escapeHtml(stat.suffix)}"><strong>${escapeHtml(stat.label)}:</strong> ${Number(stat.value) || 0}${escapeHtml(stat.suffix)}</p>`
+      )
+      .join("");
+  }
+
+  const skillsIntro = document.querySelector(".skills-intro h3");
+  if (skillsIntro) {
+    skillsIntro.textContent = portfolioData.skillsIntro;
+  }
+
+  const skillsGrid = document.querySelector(".skills-grid");
+  if (skillsGrid) {
+    skillsGrid.innerHTML = portfolioData.skills
+      .map((skill) => {
+        const icons = (skill.icons || [])
+          .filter(Boolean)
+          .map((icon) => `<img src="${escapeHtml(icon)}" alt="${escapeHtml(skill.title)} icon">`)
+          .join("");
+
+        return `
+          <div class="skill-card" data-level="${Number(skill.percent) || 70}">
+            <div class="skill-icon">${icons}</div>
+            <div>
+              <h3 class="skill-title">${escapeHtml(skill.title)}</h3>
+              <p class="skill-level">${escapeHtml(skill.level)}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  const projectsGrid = document.querySelector(".projects-grid");
+  if (projectsGrid) {
+    projectsGrid.innerHTML = portfolioData.projects
+      .map((project) => {
+        const tech = (project.tech || [])
+          .filter(Boolean)
+          .map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`)
+          .join("");
+
+        return `
+          <div class="project-card animate-on-scroll">
+            <div class="project-image">
+              <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">${escapeHtml(project.title)}</h3>
+              <p class="project-description">${escapeHtml(project.description)}</p>
+              <div class="project-tech">${tech}</div>
+              <div class="project-links">
+                <a href="${escapeHtml(project.liveUrl || "#")}" class="project-link">Ko'rish -></a>
+                <a href="${escapeHtml(project.githubUrl || "#")}" class="project-link">GitHub</a>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+};
+
+renderPortfolioContent();
+
 // Scroll indicator
 window.addEventListener("scroll", () => {
   const scrollIndicator = document.getElementById("scrollIndicator");
@@ -21,6 +111,10 @@ window.addEventListener("scroll", () => {
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
+    if (this.getAttribute("href") === "#") {
+      e.preventDefault();
+      return;
+    }
     e.preventDefault();
     const target = document.querySelector(this.getAttribute("href"));
     if (target) {
@@ -34,7 +128,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // Animate on scroll
 const animateOnScroll = () => {
-  const elements = document.querySelectorAll(".animate-on-scroll");
+  const elements = document.querySelectorAll(".animate-on-scroll, .skill-card");
   elements.forEach((element) => {
     const elementTop = element.getBoundingClientRect().top;
     const elementVisible = 150;
@@ -63,7 +157,7 @@ document
 
     // Simulate form submission
     setTimeout(() => {
-      button.textContent = "Yuborildi! ✓";
+      button.textContent = "Yuborildi!";
       setTimeout(() => {
         button.textContent = originalText;
         button.style.background = "";
@@ -72,32 +166,9 @@ document
     }, 1500);
   });
 
-// Add some interactive elements
-document.querySelectorAll(".skill-card").forEach((card) => {
-  card.addEventListener("mouseenter", function () {
-    this.style.transform = "translateY(-10px) scale(1.05)";
-  });
-
-  card.addEventListener("mouseleave", function () {
-    this.style.transform = "translateY(0) scale(1)";
-  });
-});
-
-// Project cards hover effect
-document.querySelectorAll(".project-card").forEach((card) => {
-  card.addEventListener("mouseenter", function () {
-    const icon = this.querySelector(".project-image::before");
-    this.style.transform = "translateY(-15px) rotateY(5deg)";
-  });
-
-  card.addEventListener("mouseleave", function () {
-    this.style.transform = "translateY(0) rotateY(0deg)";
-  });
-});
-
 // Typing effect for hero title
 const heroTitle = document.querySelector(".hero-title");
-const titleText = "Frontend Developer";
+const titleText = heroTitle.textContent.trim();
 heroTitle.innerHTML = "";
 
 let i = 0;
@@ -134,28 +205,12 @@ window.addEventListener("scroll", () => {
 
 // Counter animation for about section
 const animateCounters = () => {
-  const counters = [
-    {
-      element: document.querySelector(".about-card p:nth-child(2)"),
-      target: 1,
-      suffix: "+ yil",
-    },
-    {
-      element: document.querySelector(".about-card p:nth-child(3)"),
-      target: 5,
-      suffix: "+ muvaffaqiyatli",
-    },
-    {
-      element: document.querySelector(".about-card p:nth-child(4)"),
-      target: 5,
-      suffix: "+ xursand",
-    },
-    {
-      element: document.querySelector(".about-card p:nth-child(5)"),
-      target: 10,
-      suffix: "+ zamonaviy",
-    },
-  ];
+  const counters = Array.from(document.querySelectorAll("[data-counter]")).map((element) => ({
+    element,
+    label: element.dataset.label || "",
+    target: Number(element.dataset.target) || 0,
+    suffix: element.dataset.suffix || "",
+  }));
 
   counters.forEach((counter, index) => {
     let count = 0;
@@ -168,10 +223,7 @@ const animateCounters = () => {
         clearInterval(timer);
       }
 
-      const labels = ["Tajriba:", "Loyihalar:", "Mijozlar:", "Texnologiyalar:"];
-      counter.element.innerHTML = `<strong>${
-        labels[index]
-      }</strong> ${Math.floor(count)}${counter.suffix}`;
+      counter.element.innerHTML = `<strong>${counter.label}:</strong> ${Math.floor(count)}${counter.suffix}`;
     }, 50);
   });
 };
@@ -344,7 +396,7 @@ window.addEventListener("load", () => {
   }, 1000);
 });
 
-console.log("🚀 Portfolio loaded successfully!");
+console.log("Portfolio loaded successfully!");
 
 // Dark Mode funksiyasi
 const themeToggle = document.getElementById("themeToggle");
@@ -359,10 +411,12 @@ const currentTheme =
 // Tema ni o'rnatish
 if (currentTheme === "dark") {
   document.documentElement.setAttribute("data-theme", "dark");
+  themeToggle.setAttribute("aria-pressed", "true");
   themeLabels[0].style.opacity = "0.5";
   themeLabels[1].style.opacity = "1";
 } else {
   document.documentElement.setAttribute("data-theme", "light");
+  themeToggle.setAttribute("aria-pressed", "false");
   themeLabels[0].style.opacity = "1";
   themeLabels[1].style.opacity = "0.5";
 }
@@ -370,9 +424,14 @@ if (currentTheme === "dark") {
 // Tema ni almashtirish
 themeToggle.addEventListener("click", () => {
   let theme = document.documentElement.getAttribute("data-theme");
+  themeToggle.classList.remove("is-switching");
+  void themeToggle.offsetWidth;
+  themeToggle.classList.add("is-switching");
+
   if (theme === "light") {
     document.documentElement.setAttribute("data-theme", "dark");
     localStorage.setItem("theme", "dark");
+    themeToggle.setAttribute("aria-pressed", "true");
     themeLabels[0].style.opacity = "0.5";
     themeLabels[1].style.opacity = "1";
 
@@ -384,6 +443,7 @@ themeToggle.addEventListener("click", () => {
   } else {
     document.documentElement.setAttribute("data-theme", "light");
     localStorage.setItem("theme", "light");
+    themeToggle.setAttribute("aria-pressed", "false");
     themeLabels[0].style.opacity = "1";
     themeLabels[1].style.opacity = "0.5";
 
@@ -393,6 +453,10 @@ themeToggle.addEventListener("click", () => {
       document.body.classList.remove("theme-changing");
     }, 1000);
   }
+
+  setTimeout(() => {
+    themeToggle.classList.remove("is-switching");
+  }, 450);
 });
 
 // Mobile menyu
@@ -414,7 +478,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 
 // Scroll animatsiyalarini yanada takomillashtirish
 const enhancedAnimateOnScroll = () => {
-  const elements = document.querySelectorAll(".animate-on-scroll");
+  const elements = document.querySelectorAll(".animate-on-scroll, .skill-card");
   elements.forEach((element) => {
     const elementTop = element.getBoundingClientRect().top;
     const elementVisible = 150;
@@ -426,13 +490,7 @@ const enhancedAnimateOnScroll = () => {
       if (element.classList.contains("skill-card")) {
         const progressBar = element.querySelector(".skill-progress-bar");
         if (progressBar) {
-          const level = element.querySelector(".skill-level").textContent;
-          let width = 0;
-
-          if (level.includes("Expert")) width = "95%";
-          else if (level.includes("Ilg'or")) width = "85%";
-          else if (level.includes("O'rta")) width = "65%";
-          else width = "50%";
+          const width = `${element.dataset.level || 70}%`;
 
           setTimeout(() => {
             progressBar.style.width = width;
@@ -445,14 +503,10 @@ const enhancedAnimateOnScroll = () => {
 
 // Progress barlar uchun HTML strukturani o'zgartirish
 document.querySelectorAll(".skill-card").forEach((card) => {
-  const levelText = card.querySelector(".skill-level").textContent;
-  card.querySelector(".skill-level").style.display = "none";
-
   const progressHtml = `
                 <div class="skill-progress">
                     <div class="skill-progress-bar"></div>
                 </div>
-                <div class="skill-level">${levelText}</div>
             `;
   card.insertAdjacentHTML("beforeend", progressHtml);
 });
@@ -461,31 +515,51 @@ document.querySelectorAll(".skill-card").forEach((card) => {
 window.addEventListener("scroll", enhancedAnimateOnScroll);
 enhancedAnimateOnScroll();
 
-// Loyiha kartalariga 3D effekt qo'shish
+// Loyiha kartalarini kuchliroq UI elementlari bilan boyitish
 document.querySelectorAll(".project-card").forEach((card) => {
-  const innerContent = card.innerHTML;
-  card.innerHTML = `
-                <div class="project-card-inner">
-                    ${innerContent}
-                </div>
-            `;
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  const projectImage = card.querySelector(".project-image");
+  const projectContent = card.querySelector(".project-content");
+  const projectTitle = card.querySelector(".project-title");
+  const projectLinks = card.querySelectorAll(".project-link");
+  const index = projectCards.indexOf(card) + 1;
+  const category = portfolioData?.projects?.[index - 1]?.category || "Web App";
+
+  if (projectImage && !projectImage.querySelector(".project-number")) {
+    projectImage.insertAdjacentHTML("beforeend", `<span class="project-number">${String(index).padStart(2, "0")}</span>`);
+  }
+
+  if (projectContent && projectTitle && !projectContent.querySelector(".project-category")) {
+    projectTitle.insertAdjacentHTML("beforebegin", `<span class="project-category">${escapeHtml(category)}</span>`);
+  }
+
+  projectLinks.forEach((link, linkIndex) => {
+    if (link.getAttribute("href") !== "#") {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+    }
+    link.textContent = linkIndex === 0 ? "Ko'rish ->" : "GitHub";
+    if (linkIndex === 1) {
+      link.classList.add("secondary");
+    }
+  });
 });
 
 // Tema o'zgarishida ajoyib effekt
 const themeChangeStyle = document.createElement("style");
 themeChangeStyle.textContent = `
             .theme-changing {
-                animation: pulse 0.5s ease;
+                animation: themeFade 0.35s ease;
             }
             
-            @keyframes themeChangeAnimation {
-                0% { opacity: 1; }
-                50% { opacity: 0.7; }
-                100% { opacity: 1; }
+            @keyframes themeFade {
+                0% { filter: saturate(1); }
+                50% { filter: saturate(1.08); }
+                100% { filter: saturate(1); }
             }
             
             body {
-                transition: background-color 0.5s ease, color 0.5s ease;
+                transition: background-color 0.35s ease, color 0.35s ease;
             }
         `;
 document.head.appendChild(themeChangeStyle);
@@ -523,7 +597,7 @@ document.addEventListener("contextmenu", (e) => {
   // Maxsus xabar ko'rsatish
   const message = document.createElement("div");
   message.textContent =
-    "🚀 Portfolio kodini ko'rish uchun GitHubga tashrif buyuring!";
+    "Portfolio kodini ko'rish uchun GitHubga tashrif buyuring!";
   message.style.position = "fixed";
   message.style.top = e.clientY + "px";
   message.style.left = e.clientX + "px";
@@ -547,7 +621,7 @@ document.addEventListener("contextmenu", (e) => {
   }, 2000);
 });
 
-console.log("🎨 Dark mode va yangi animatsiyalar muvaffaqiyatli qo'shildi!");
+console.log("Dark mode va yangi animatsiyalar muvaffaqiyatli qo'shildi!");
 
 
 
@@ -557,13 +631,14 @@ console.log("🎨 Dark mode va yangi animatsiyalar muvaffaqiyatli qo'shildi!");
 
 function handleFabClick() {
     // resume.pdf ni ochish
-    window.open("../images/JafarJabborovResume.pdf", "_blank"); 
+    window.open(portfolioData?.resumePath || "./images/JafarJabborovResume.pdf", "_blank"); 
     // "_blank" => yangi oynada ochadi
 }
 
 // FAB elementini topamiz va event qo‘shamiz
 const fab = document.querySelector('.fab');
 fab.addEventListener('click', function(e) {
+    e.preventDefault();
     handleFabClick();
 
     // Click animatsiyasi
@@ -586,3 +661,4 @@ window.addEventListener('scroll', function() {
     }
     lastScrollTop = scrollTop;
 });
+
