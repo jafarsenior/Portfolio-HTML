@@ -18,7 +18,7 @@
     },
     skillsIntro:
       "Frontend interfeyslarni tez, toza va responsiv qurish uchun ishlatadigan asosiy vositalarim.",
-    resumePath: "./images/JafarJabborovResume.pdf",
+    resumePath: "./images/Professional Modern CV Resume.pdf",
     skills: [
       { title: "HTML 5", level: "Expert daraja", percent: 95, icons: ["./images/icons/html.webp"] },
       { title: "CSS / SCSS", level: "Expert daraja", percent: 95, icons: ["./images/icons/css.png", "./images/icons/sass.webp"] },
